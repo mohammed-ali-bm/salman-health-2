@@ -26,28 +26,28 @@ class StudentSeeder extends Seeder
         foreach ($students as $student) {
             // Check if student already exists by card_id
             $cardId = "AJ-" . str_pad($i, 4, '0', STR_PAD_LEFT);
-            $existingStudent = Student::where('card_id', $cardId)->first();
+            $existingStudent = Student::where('id_number', $student[3])->first();
 
             if ($existingStudent) {
                 // Update existing student
                 $existingStudent->update([
-                    'name' => $student[0] ?? '',
-                    'name_en' => $student[2] ?? '',
-                    'id_number' => $student[3] ?? null,
-                    'mobile' => $student[2] ?? null,
-                    'token' => Str::random(50),
+                    // 'name' => $student[0] ?? '',
+                    // 'name_en' => $student[2] ?? '',
+                    // 'id_number' => $student[3] ?? null,
+                    'mobile' => $student[4] ?? null,
+                    // 'token' => Str::random(50),
                 ]);
             } else {
                 // Create new student
-                Student::create([
-                    'name' => $student[0] ?? '',
-                    'name_en' => $student[2] ?? '',
-                    'id_number' => $student[3] ?? null,
-                    'mobile' => $student[2] ?? null,
-                    'token' => Str::random(50),
-                    'card_id' => $cardId,
-                    'card_src' => null,
-                ]);
+                // Student::create([
+                //     'name' => $student[0] ?? '',
+                //     'name_en' => $student[2] ?? '',
+                //     'id_number' => $student[3] ?? null,
+                //     'mobile' => $student[2] ?? null,
+                //     'token' => Str::random(50),
+                //     'card_id' => $cardId,
+                //     'card_src' => null,
+                // ]);
             }
             $i++;
         }

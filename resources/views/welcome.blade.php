@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="نظام سلمان التعليمي - منصة أكاديمية متكاملة للطلاب والمعلمين">
-    <title>نظام سلمان التعليمي | المنصة الأكاديمية المتكاملة</title>
+    <meta name="description" content=" منصة دبلوم اللغة الانجليزية- منصة أكاديمية متكاملة للطلاب والمعلمين">
+    <title> منصة دبلوم اللغة الانجليزية| المنصة منصة دبلوم اللغة الانجليزية</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
@@ -646,7 +646,7 @@
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+            {{-- <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="#">الرئيسية</a>
@@ -663,12 +663,26 @@
                     <li class="nav-item">
                         <a class="nav-link" href="#">الأسئلة الشائعة</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('signatures.lookup') }}">توقيعات الطلاب</a>
+                    </li>
+                    @auth
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('students.search') }}">بحث عن طالب</a>
+                        </li>
+                    @endauth
                 </ul>
                 <div class="d-flex">
-
-                    <a href="#" class="btn btn-primary">دخول</a>
+                    @auth
+                        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-primary">تسجيل الخروج</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="btn btn-primary">تسجيل الدخول</a>
+                    @endauth
                 </div>
-            </div>
+            </div> --}}
         </div>
     </nav>
 
@@ -679,9 +693,11 @@
                 <div class="col-lg-6">
                     <div class="hero-content" data-aos="fade-right">
                         <h1 class="hero-title">المنظومة التعليمية <br>للمتلقى الصحي </h1>
-                        <p class="hero-text">مبادرة مقدمة من مجموعة سلمان الإعلامية لطلاب وطالبات المجال الصحي بالطائف</p>
+                        <p class="hero-text">مبادرة مقدمة من مجموعة سلمان الإعلامية لطلاب وطالبات المجال الصحي بالطائف
+                        </p>
                         <div class="hero-buttons">
-                            <a href="#" class="btn btn-light">سجل دخولك إلى المنظومة <i class="fas fa-arrow-left me-2"></i></a>
+                            <a href="#" class="btn btn-light">سجل دخولك إلى المنظومة <i
+                                    class="fas fa-arrow-left me-2"></i></a>
                             {{-- <a href="#" class="btn btn-outline-light">تعرف أكثر</a> --}}
                         </div>
 
@@ -716,7 +732,7 @@
             <div class="section-title" data-aos="fade-up">
                 <span class="section-subtitle">خدماتنا</span>
                 <h2 class="section-heading">مميزات النظام الأكاديمي</h2>
-                <p class="section-description">نظام سلمان التعليمي يوفر مجموعة متكاملة من الأدوات والخدمات التي تساعد
+                <p class="section-description"> منصة دبلوم اللغة الانجليزيةيوفر مجموعة متكاملة من الأدوات والخدمات التي تساعد
                     الطلاب والمعلمين على تحقيق أعلى مستويات الأداء</p>
             </div>
 
@@ -780,6 +796,20 @@
                         </a>
                     </div>
                 </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <h3 class="feature-title">البطاقة الطلابية</h3>
+                        <p class="feature-text">تحقق من حالة بطاقتك الطلابية وحمّلها بسهولة باستخدام رقم الجوال فقط</p>
+                        <a href="{{ route('card.check') }}" class="feature-link">
+                            <i class="fas fa-long-arrow-alt-left"></i>
+                            فحص البطاقة
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="500">
@@ -824,6 +854,8 @@
                             <li><a href="#"><i class="fas fa-chevron-left"></i> المواد العلمية</a></li>
                             <li><a href="#"><i class="fas fa-chevron-left"></i> الإعلانات</a></li>
                             <li><a href="#"><i class="fas fa-chevron-left"></i> متابعة التقدم</a></li>
+                            <li><a href="{{ route('signatures.lookup') }}"><i class="fas fa-chevron-left"></i> توقيعات
+                                    الطلاب</a></li>
                         </ul>
                     </div>
                 </div>
@@ -831,10 +863,10 @@
                     <div class="footer-widget">
                         <h5 class="footer-title">تواصل معنا</h5>
                         <ul class="footer-contact-info">
-                            <li><i class="fas fa-map-marker-alt me-2"></i> شارع الجامعة، الرياض، المملكة العربية
+                            <li><i class="fas fa-map-marker-alt me-2"></i> شارع الجامعة، الطائف المملكة العربية
                                 السعودية</li>
-                            <li><i class="fas fa-phone-alt me-2"></i> +966 12 345 6789</li>
-                            <li><i class="fas fa-envelope me-2"></i> info@salman-edu.com</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> +966 55 924 0830</li>
+                            <li><i class="fas fa-envelope me-2"></i> info@salman-media.com</li>
                         </ul>
                         <div class="mt-4">
                             <a href="#" class="btn btn-outline-light btn-sm">تحدث معنا الآن</a>

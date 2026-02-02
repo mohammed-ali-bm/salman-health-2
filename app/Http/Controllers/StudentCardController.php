@@ -20,6 +20,8 @@ class StudentCardController extends Controller
      */
     public function generate(Request $request)
     {
+
+        // exit('done');
         // Testing mode flag
         $testMode = $request->has('test');
         $debug = $request->has('debug');
@@ -59,11 +61,17 @@ class StudentCardController extends Controller
         $processedCount = 0;
 
         foreach ($students as $student) {
+
+
+            if ($student->card_src) {
+                continue;
+            }
+
             try {
                 // Generate QR code for the student
                 $qrCode = QrCode::format('png')
                     ->size(880) // QR code size as requested
-                    ->generate($student->card_id);
+                    ->generate(route('student.attendance', ['token' => $student->token]));
 
                 // Save QR code temporarily
                 $qrPath = storage_path('app/temp_qr_' . $student->id . '.png');
@@ -79,7 +87,7 @@ class StudentCardController extends Controller
                     220,
                     function ($font) use ($fontPath) {
                         $font->file($fontPath);
-                        $font->size(40);
+                        $font->size(55);
                         $font->color('#ffffff');
                         $font->align('center');
                         $font->valign('top');
@@ -93,7 +101,7 @@ class StudentCardController extends Controller
                     380,
                     function ($font) use ($fontPath) {
                         $font->file($fontPath);
-                        $font->size(30);
+                        $font->size(70);
                         $font->color('#ffffff');
                         $font->align('center');
                         $font->valign('top');
@@ -102,7 +110,7 @@ class StudentCardController extends Controller
 
                 // Add QR code to the card at specified position (240px from left, 1200px from top)
                 $qrImage = $manager->read($qrPath);
-                $cardTemplate->place($qrImage, 240, 1200);
+                $cardTemplate->place($qrImage, 'top-left', 240, 1200);
 
                 // Generate a filename for the card
                 $cardFilename = 'student_card_' . $student->id . '.png';
@@ -138,7 +146,7 @@ class StudentCardController extends Controller
                 }
 
                 if ($testMode) {
-                    return response()->json(['error' => 'Failed to generate card: ' . $e->getMessage()], 500);
+                    return response()->json(['error' => 'Failed to generate card: ' . $e->getMessage(),           'font_path' => $fontPath,], 500);
                 }
 
                 // Log error
@@ -149,6 +157,7 @@ class StudentCardController extends Controller
 
         return response()->json([
             'success' => true,
+
             'message' => $processedCount . ' student cards generated successfully'
         ]);
     }
@@ -161,8 +170,8 @@ class StudentCardController extends Controller
     private function getFontPath()
     {
         // First check if our downloaded OpenSans font exists
-        if (file_exists(public_path('fonts/OpenSans-Regular.ttf'))) {
-            return public_path('fonts/OpenSans-Regular.ttf');
+        if (file_exists(public_path('fonts/OpenSans-Bold.ttf'))) {
+            return public_path('fonts/OpenSans-Bold.ttf');
         }
 
         // Check if Arial exists in our custom fonts directory
@@ -192,6 +201,80 @@ class StudentCardController extends Controller
     }
 
     /**
+     * Show the public card check form
+     *
+     * @param Request $request
+     * @return \Illuminate\View\View
+     */
+    public function showCardCheckForm(Request $request)
+    {
+        return view('card-check');
+    }
+
+    /**
+     * Check card status by mobile number
+     *
+     * @param Request $request
+     * @return \Illuminate\View\View
+     */
+    public function checkCardByMobile(Request $request)
+    {
+        $request->validate([
+            'mobile' => 'required|string|min:9|max:13'
+        ]);
+
+        $mobile = $request->input('mobile');
+
+        // Clean the mobile number (remove spaces, dashes, etc.)
+        $cleanMobile = preg_replace('/[^0-9]/', '', $mobile);
+
+        // Try to find student with different mobile number formats
+        $student = null;
+
+        // First, try exact match
+        $student = Student::where('mobile', $mobile)->first();
+
+        // If not found, try cleaned version
+        if (!$student) {
+            $student = Student::where('mobile', $cleanMobile)->first();
+        }
+
+        // If not found and starts with 05, try with just 5
+        if (!$student && str_starts_with($cleanMobile, '05')) {
+            $alternativeMobile = substr($cleanMobile, 1); // Remove first '0'
+            $student = Student::where('mobile', $alternativeMobile)->first();
+        }
+
+        // If not found and starts with 5, try with 05
+        if (!$student && str_starts_with($cleanMobile, '5') && !str_starts_with($cleanMobile, '05')) {
+            $alternativeMobile = '0' . $cleanMobile; // Add '0' at the beginning
+            $student = Student::where('mobile', $alternativeMobile)->first();
+        }
+
+        // If still not found, try more variations
+        if (!$student) {
+            // Try searching with LIKE for partial matches
+            $variations = [
+                $cleanMobile,
+                ltrim($cleanMobile, '0'), // Remove leading zeros
+                '0' . ltrim($cleanMobile, '0'), // Add one leading zero
+                '+966' . ltrim($cleanMobile, '0'), // Try with country code
+            ];
+
+            foreach ($variations as $variation) {
+                $student = Student::where('mobile', 'LIKE', '%' . $variation . '%')->first();
+                if ($student) break;
+            }
+        }
+
+        return view('card-check', [
+            'mobile' => $mobile,
+            'student' => $student,
+            'searched' => true
+        ]);
+    }
+
+    /**
      * View a student's card
      *
      * @param Student $student
@@ -205,5 +288,23 @@ class StudentCardController extends Controller
 
         $cardPath = str_replace('storage/', 'app/public/', $student->card_src);
         return response()->file(storage_path($cardPath));
+    }
+
+    /**
+     * Download a student's card
+     *
+     * @param Student $student
+     * @return \Illuminate\Http\Response
+     */
+    public function download(Student $student)
+    {
+        if (!$student->card_src) {
+            return response()->json(['error' => 'Card not generated for this student'], 404);
+        }
+
+        $cardPath = str_replace('storage/', 'app/public/', $student->card_src);
+        $fileName = 'student_card_' . $student->name_en . '.png';
+
+        return response()->download(storage_path($cardPath), $fileName);
     }
 }

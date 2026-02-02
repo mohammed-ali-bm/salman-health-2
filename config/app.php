@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Asia/Riyadh',
 
     /*
     |--------------------------------------------------------------------------
@@ -122,5 +122,19 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Fingerprint Modal Configuration
+    |--------------------------------------------------------------------------
+    |
+    | This option controls whether the fingerprint simulation modal should
+    | appear after successful attendance marking in the scanner dashboard.
+    | You can enable/disable this feature via the ENABLE_FINGERPRINT_MODAL
+    | environment variable.
+    |
+    */
+
+    'enable_fingerprint_modal' => env('ENABLE_FINGERPRINT_MODAL', true),
 
 ];

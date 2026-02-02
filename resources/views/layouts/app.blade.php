@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="نظام سلمان التعليمي - منصة أكاديمية متكاملة للطلاب والمعلمين">
-    <title>@yield('title', 'نظام سلمان التعليمي') | المنصة الأكاديمية المتكاملة</title>
+    <meta name="description" content=" منصة دبلوم اللغة الانجليزية- المنصة الرقمية">
+    <title>@yield('title', 'نظام سلمان التعليمي') | المنصة منصة دبلوم اللغة الانجليزية</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
@@ -398,7 +398,7 @@
 
 <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light">
+    <nav class="navbar navbar-expand-lg navbar-light d-none">
         <div class="container">
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -435,7 +435,7 @@
     @yield('content')
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer d-none">
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 col-md-6">
@@ -474,6 +474,8 @@
                                     الدراسية</a></li>
                             <li><a href="{{ url('/announcements') }}"><i class="fas fa-chevron-left"></i> الإعلانات</a>
                             </li>
+                            <li><a href="{{ route('card.check') }}"><i class="fas fa-chevron-left"></i> فحص البطاقة
+                                    الطلابية</a></li>
                             <li><a href="#"><i class="fas fa-chevron-left"></i> الدعم الفني</a></li>
                         </ul>
                     </div>
@@ -482,9 +484,9 @@
                     <div class="footer-widget">
                         <h5 class="footer-title">تواصل معنا</h5>
                         <ul class="footer-contact-info">
-                            <li><i class="fas fa-map-marker-alt me-2"></i> شارع الجامعة، الرياض، المملكة العربية
+                            <li><i class="fas fa-map-marker-alt me-2"></i> ا لطائف المملكة العربية
                                 السعودية</li>
-                            <li><i class="fas fa-phone-alt me-2"></i> +966 12 345 6789</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> +966 55 924 0830</li>
                             <li><i class="fas fa-envelope me-2"></i> info@salman-edu.com</li>
                         </ul>
                         <div class="mt-4">
