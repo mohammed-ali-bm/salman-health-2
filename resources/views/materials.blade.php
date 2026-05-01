@@ -287,7 +287,7 @@
             <div class="row">
                 <div class="col-lg-6">
                     <h1 class="page-title" data-aos="fade-right">المواد العلمية</h1>
-                    <p class="page-subtitle" data-aos="fade-right" data-aos-delay="100">استعرض وحمل المواد العلمية للملتقى</p>
+                    <p class="page-subtitle" data-aos="fade-right" data-aos-delay="100">استعرض وحمل المواد العلمية للمتلقى الصحي الثاني</p>
                 </div>
                 <div class="col-lg-6 d-flex justify-content-end align-items-center">
                     <div class="page-header-img" data-aos="fade-left">

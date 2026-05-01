@@ -37,6 +37,15 @@ class StudentsImport implements ToCollection, WithHeadingRow, SkipsEmptyRows
     protected array $detectedHeaders = [];
 
     /**
+     * Auto-generated card_id sequence state.
+     */
+    protected bool $cardSequenceInitialized = false;
+    protected string $cardIdPrefix = '';
+    protected string $cardIdSuffix = '';
+    protected int $cardIdPadding = 0;
+    protected int $nextCardIdNumber = 1;
+
+    /**
      * Constructor
      * 
      * @param bool $updateExisting Whether to update existing students or skip them
@@ -131,8 +140,13 @@ class StudentsImport implements ToCollection, WithHeadingRow, SkipsEmptyRows
             }
 
             try {
-                // Check if student already exists
-                $existingStudent = Student::where('id_number', $data['id_number'])->first();
+                // Check if student already exists by id_number or mobile
+                $existingStudent = Student::query()
+                    ->where('id_number', $data['id_number'])
+                    ->when(!empty($data['mobile']), function ($query) use ($data) {
+                        $query->orWhere('mobile', $data['mobile']);
+                    })
+                    ->first();
 
                 if ($existingStudent) {
                     if ($this->updateExisting) {
@@ -149,11 +163,15 @@ class StudentsImport implements ToCollection, WithHeadingRow, SkipsEmptyRows
                         $this->results['errors'][] = [
                             'row' => $rowNumber,
                             'data' => $data,
-                            'messages' => ['الطالب برقم الهوية ' . $data['id_number'] . ' موجود مسبقاً'],
+                            'messages' => ['الطالب موجود مسبقاً (رقم الهوية أو الجوال مستخدم بالفعل)'],
                         ];
                         $this->results['skipped']++;
                     }
                 } else {
+                    if (empty($data['card_id'])) {
+                        $data['card_id'] = $this->generateNextCardId();
+                    }
+
                     // Generate unique token for new student
                     $data['token'] = $this->generateUniqueToken();
 
@@ -300,6 +318,43 @@ class StudentsImport implements ToCollection, WithHeadingRow, SkipsEmptyRows
         } while (Student::where('token', $token)->exists());
 
         return $token;
+    }
+
+    /**
+     * Generate the next card_id using latest numeric sequence from DB.
+     */
+    protected function generateNextCardId(): string
+    {
+        if (!$this->cardSequenceInitialized) {
+            $lastCardId = Student::query()
+                ->whereNotNull('card_id')
+                ->where('card_id', '!=', '')
+                ->latest('id')
+                ->value('card_id');
+
+            if (is_string($lastCardId) && preg_match('/^(.*?)(\d+)([^0-9]*)$/', $lastCardId, $matches)) {
+                $this->cardIdPrefix = $matches[1];
+                $this->cardIdSuffix = $matches[3];
+                $this->cardIdPadding = strlen($matches[2]);
+                $this->nextCardIdNumber = ((int) $matches[2]) + 1;
+            } else {
+                $this->cardIdPrefix = '';
+                $this->cardIdSuffix = '';
+                $this->cardIdPadding = 0;
+                $this->nextCardIdNumber = 1;
+            }
+
+            $this->cardSequenceInitialized = true;
+        }
+
+        $numberPart = $this->cardIdPadding > 0
+            ? str_pad((string) $this->nextCardIdNumber, $this->cardIdPadding, '0', STR_PAD_LEFT)
+            : (string) $this->nextCardIdNumber;
+
+        $generatedCardId = $this->cardIdPrefix . $numberPart . $this->cardIdSuffix;
+        $this->nextCardIdNumber++;
+
+        return $generatedCardId;
     }
 
     /**

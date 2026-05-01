@@ -30,13 +30,13 @@
                     <div class="welcome-card" data-aos="fade-up">
                         <div class="text-center mb-4">
                             <i class="fas fa-star fa-3x text-warning mb-3"></i>
-                            <h2 class="mb-3">أهلاً وسهلاً بك في  منصة دبلوم اللغة الانجليزية</h2>
+                            <h2 class="mb-3">أهلاً وسهلاً بك في منصة المتلقى الصحي الثاني</h2>
                             <p class="lead">نحن سعداء بانضمامك إلى مجتمعنا التعليمي. نتمنى لك رحلة تعليمية مميزة ومثمرة.
                             </p>
                         </div>
 
                         <div class="clock-display animate__animated animate__zoomIn animate__delay-1s">
-                            <div class="clock-time">موقع الملتقى </div>
+                            <div class="clock-time">موقع المتلقى الصحي الثاني</div>
                             <div class="clock-label">جمعية اليقظة النسائية </div>
 
                             <a href="https://maps.app.goo.gl/ZdFezinujcdhU7EEA?g_st=ipc" target="_blank"

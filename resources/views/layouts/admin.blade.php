@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="لوحة تحكم المدير - نظام سلمان التعليمي">
-    <title>@yield('title', 'لوحة التحكم') | نظام سلمان التعليمي - المدير</title>
+    <meta name="description" content="لوحة تحكم المدير - المتلقى الصحي الثاني">
+    <title>@yield('title', 'لوحة التحكم') | المتلقى الصحي الثاني - المدير</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
@@ -847,7 +847,7 @@
                 <div class="brand-icon">
                     <i class="fas fa-graduation-cap"></i>
                 </div>
-                <span>نظام سلمان التعليمي</span>
+                <span>المتلقى الصحي الثاني</span>
             </a>
         </div>
 

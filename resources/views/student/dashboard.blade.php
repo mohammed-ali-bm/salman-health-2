@@ -660,7 +660,7 @@
  
             <div class="text-center  m-4 text-xl">
                 <h1 class="announcement-title animate__animated animate__bounceIn animate__delay-1s">
-                    دبلوم اللغة الانجليزية
+                    المتلقى الصحي الثاني
                 </h1>
                 <p class="announcement-subtitle animate__animated animate__fadeInUp animate__delay-2s">
                     اهلا وسهلا بك في منصة الدبلوم

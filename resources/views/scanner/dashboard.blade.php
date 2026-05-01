@@ -9,7 +9,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة تحكم الماسح الضوئي - نظام سلمان التعليمي</title>
+    <title>لوحة تحكم الماسح الضوئي - المتلقى الصحي الثاني</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
         rel="stylesheet">
@@ -241,7 +241,7 @@
 
     <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#"><i class="fas fa-qrcode me-2"></i> نظام سلمان التعليمي - الماسح
+            <a class="navbar-brand" href="#"><i class="fas fa-qrcode me-2"></i> المتلقى الصحي الثاني - الماسح
                 الضوئي</a>
             <div class="navbar-nav ms-auto">
                 <form action="{{ route('scanner.logout') }}" method="POST" class="d-inline">

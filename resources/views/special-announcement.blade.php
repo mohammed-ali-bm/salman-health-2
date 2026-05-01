@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'الإستعلام عن النتيجة')
+@section('title', 'تسجيل الدخول')
 
 @section('styles')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
@@ -411,7 +411,7 @@
         <div class="announcement-container animate__animated animate__fadeInUp">
             <div class="announcement-header">
                 <h1 class="announcement-title animate__animated animate__bounceIn animate__delay-1s">
-                    دبلوم اللغة الانجليزية
+                    المتلقى الصحي الثاني
                 </h1>
                 <p class="announcement-subtitle animate__animated animate__fadeInUp animate__delay-2s">
                     اهلا وسهلا بك في منصة الدبلوم
@@ -423,7 +423,7 @@
                 <button class="btn btn-student-login animate__animated animate__heartBeat animate__delay-8s"
                     data-bs-toggle="modal" data-bs-target="#studentLoginModal">
                     <i class="fas fa-user-graduate me-2"></i>
-                    اضغط للدخول إلى حسابك وعرض نتيجتك
+                    اضغط للدخول إلى حسابك وعرض بياناتك
                 </button>
             </div>
             {{--
@@ -434,7 +434,7 @@
                 </div>
                 <div class="clock-display animate__animated animate__zoomIn animate__delay-1s">
                     <div class="clock-time">جمعية اليقظة النسائية </div>
-                    <div class="clock-label">موقع الملتقى </div>
+                    <div class="clock-label">موقع المتلقى الصحي الثاني</div>
 
                     <a href="https://maps.app.goo.gl/ZdFezinujcdhU7EEA?g_st=ipc" target="_blank"
                         class="btn btn-primary">اضغط لفتح الموقع</a>
@@ -541,14 +541,14 @@
                 <div class="important-note animate__animated animate__pulse animate__delay-6s">
                     <h4 style="margin-bottom: 15px; font-weight: 800;">⚠️ تنبيه هام</h4>
                     <p style="margin: 0; font-size: 1.1rem; line-height: 1.6;">
-                        الالتزام بهذه التعليمات ضروري لضمان سير الملتقى بسلاسة وتحقيق أقصى استفادة للجميع
+                        الالتزام بهذه التعليمات ضروري لضمان سير المتلقى الصحي الثاني بسلاسة وتحقيق أقصى استفادة للجميع
                     </p>
                 </div>
             </div> --}}
 
             {{-- <div class="footer-special">
                 <h5 style="margin-bottom: 20px; font-weight: 700;">🎯 نتطلع لرؤيتكم جميعاً</h5>
-                <p style="margin-bottom: 25px; opacity: 0.9;"> منصة دبلوم اللغة الانجليزية- رحلة تعلم ممتعة ومثمرة</p>
+                <p style="margin-bottom: 25px; opacity: 0.9;"> منصة المتلقى الصحي الثاني- رحلة تعلم ممتعة ومثمرة</p>
                 <div class="d-flex gap-3 justify-content-center flex-wrap">
                     <button class="btn btn-acknowledge animate__animated animate__heartBeat animate__delay-7s"
                         onclick="acknowledgeInstructions()">
@@ -594,12 +594,13 @@
                                     style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border: 2px solid #dee2e6; border-left: none;">
                                     <i class="fas fa-phone text-primary"></i>
                                 </span>
-                                <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="05xxxxxxxx"
+                                <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="5xxxxxxxx"
                                     required
                                     style="border: 2px solid #dee2e6; border-right: none; padding: 12px 15px; font-size: 1.1rem;"
-                                    pattern="^05[0-9]{8}$" title="يرجى إدخال رقم هاتف صحيح يبدأ بـ 05">
+                                    pattern="^(?:5[0-9]{8}|05[0-9]{8})$"
+                                    title="يرجى إدخال رقم هاتف صحيح: 5xxxxxxxx أو 05xxxxxxxx">
                             </div>
-                            <small class="text-muted">مثال: 0501234567</small>
+                            <small class="text-muted">مثال: 501234567 أو 0501234567</small>
                         </div>
 
                         <div class="d-grid gap-2">
@@ -676,7 +677,9 @@
             fetch('{{ route('student.login.mobile') }}', {
                 method: 'POST',
                 headers: {
+                    'Accept': 'application/json',
                     'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
                 body: JSON.stringify({

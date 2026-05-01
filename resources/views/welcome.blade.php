@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content=" منصة دبلوم اللغة الانجليزية- منصة أكاديمية متكاملة للطلاب والمعلمين">
-    <title> منصة دبلوم اللغة الانجليزية| المنصة منصة دبلوم اللغة الانجليزية</title>
+    <meta name="description" content=" منصة المتلقى الصحي الثاني- منصة أكاديمية متكاملة للطلاب والمعلمين">
+    <title>منصة المتلقى الصحي الثاني | المنصة المتلقى الصحي الثاني</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
@@ -692,7 +692,7 @@
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <div class="hero-content" data-aos="fade-right">
-                        <h1 class="hero-title">المنظومة التعليمية <br>للمتلقى الصحي </h1>
+                        <h1 class="hero-title">المنظومة التعليمية <br>للمتلقى الصحي الثاني </h1>
                         <p class="hero-text">مبادرة مقدمة من مجموعة سلمان الإعلامية لطلاب وطالبات المجال الصحي بالطائف
                         </p>
                         <div class="hero-buttons">
@@ -732,7 +732,7 @@
             <div class="section-title" data-aos="fade-up">
                 <span class="section-subtitle">خدماتنا</span>
                 <h2 class="section-heading">مميزات النظام الأكاديمي</h2>
-                <p class="section-description"> منصة دبلوم اللغة الانجليزيةيوفر مجموعة متكاملة من الأدوات والخدمات التي تساعد
+                <p class="section-description"> منصة المتلقى الصحي الثاني توفر مجموعة متكاملة من الأدوات والخدمات التي تساعد
                     الطلاب والمعلمين على تحقيق أعلى مستويات الأداء</p>
             </div>
 
@@ -824,7 +824,7 @@
             <div class="row">
                 <div class="col-lg-4 col-md-6">
                     <div class="footer-widget">
-                        <h5 class="footer-title">نظام سلمان التعليمي</h5>
+                        <h5 class="footer-title">المتلقى الصحي الثاني</h5>
                         <p class="footer-text">منصة تعليمية متكاملة تهدف لتسهيل العملية التعليمية وتحسين تجربة الطلاب
                             والمعلمين من خلال تقنيات حديثة ومبتكرة.</p>
                         <div class="social-links">
@@ -875,7 +875,7 @@
                 </div>
             </div>
             <div class="copyright">
-                <p>جميع الحقوق محفوظة &copy; {{ date('Y') }} نظام سلمان التعليمي</p>
+                <p>جميع الحقوق محفوظة &copy; {{ date('Y') }} المتلقى الصحي الثاني</p>
             </div>
         </div>
     </footer>

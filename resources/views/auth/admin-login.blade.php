@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تسجيل دخول المدير - نظام سلمان التعليمي</title>
+    <title>تسجيل دخول المدير - المتلقى الصحي الثاني</title>
     <style>
         body {
             font-family: 'Tajawal', Arial, sans-serif;
@@ -117,7 +117,7 @@
 <body>
     <div class="container">
         <div class="logo">
-            <h2>نظام سلمان التعليمي</h2>
+            <h2>المتلقى الصحي الثاني</h2>
             <div class="admin-badge">منطقة المديرين</div>
         </div>
 

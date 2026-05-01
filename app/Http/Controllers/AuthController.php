@@ -60,12 +60,24 @@ class AuthController extends Controller
     public function loginByMobile(Request $request)
     {
         $request->validate([
-            'mobile' => 'required|string|regex:/^05[0-9]{8}$/',
+            'mobile' => 'required|string|regex:#^0?5[0-9]{8}$#',
         ]);
 
         try {
+            $mobile = $request->mobile;
+            $mobileCandidates = [$mobile];
+
+            // Accept both saved formats (with/without leading zero).
+            if (preg_match('/^05[0-9]{8}$/', $mobile)) {
+                $mobileCandidates[] = substr($mobile, 1); // 05xxxxxxxx -> 5xxxxxxxx
+            } elseif (preg_match('/^5[0-9]{8}$/', $mobile)) {
+                $mobileCandidates[] = '0' . $mobile; // 5xxxxxxxx -> 05xxxxxxxx
+            }
+
             // Find student by mobile number
-            $student = Student::where('mobile', $request->mobile)->orwhere('mobile', "0"+$request->mobile)->orderBy('id', 'desc')->first();
+            $student = Student::whereIn('mobile', array_unique($mobileCandidates))
+                ->orderBy('id', 'desc')
+                ->first();
 
             if (!$student) {
                 return response()->json([
